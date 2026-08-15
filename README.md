@@ -47,3 +47,20 @@ The main application areas are:
 - **Application flow** — provides the initial loading/splash screen and authentication state handling.
 
 The project is structured so that screens are kept separate from reusable widgets, making individual parts of the application easier to modify and extend.
+
+## Project Structure
+
+```text
+lib/
+├── main.dart
+├── screen/
+│   ├── auth_screen.dart
+│   ├── chat_screen.dart
+│   └── splash_screen.dart
+└── widgets/
+    ├── auth_form.dart
+    ├── user_picker_image.dart
+    └── chat/
+        ├── message_bubble.dart
+        ├── messages.dart
+        └── new_message.dart
