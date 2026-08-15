@@ -34,3 +34,16 @@ Before setting up the project, install:
 - Android/iOS development environment if running on a device or emulator
 
 A Firebase project is also required for the application's backend functionality.
+
+## Application Overview
+
+Crow Chat is organized around a small set of screens and reusable widgets. The application starts from `main.dart`, handles authentication through the authentication screen and form, and provides a chat interface for displaying and sending messages.
+
+The main application areas are:
+
+- **Authentication** — handles login and user registration.
+- **Profile** — handles user profile information and profile images.
+- **Chat** — displays messages and provides the message composer.
+- **Application flow** — provides the initial loading/splash screen and authentication state handling.
+
+The project is structured so that screens are kept separate from reusable widgets, making individual parts of the application easier to modify and extend.
