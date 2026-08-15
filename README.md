@@ -22,3 +22,15 @@ A Flutter-based real-time chat application built with Firebase. The application 
 * **Cloud Firestore** — Real-time chat and user data
 * **Firebase Storage** — Profile image storage
 * **Firebase Cloud Messaging** — Notification support
+
+## Requirements
+
+Before setting up the project, install:
+
+- Flutter SDK
+- Dart SDK
+- Git
+- Visual Studio Code or Android Studio
+- Android/iOS development environment if running on a device or emulator
+
+A Firebase project is also required for the application's backend functionality.
