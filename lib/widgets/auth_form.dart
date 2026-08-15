@@ -69,3 +69,62 @@ class _AuthFormState extends State<AuthForm> {
                       useremail = value;
                     },
                   ),
+                  if (!_isLogin)
+                    TextFormField(
+                        key: ValueKey('userName'),
+                        validator: (value) {
+                          if (value.length < 7) {
+                            return 'Please enter a username with atleast 4 characters';
+                          }
+                          return null;
+                        },
+                        decoration:
+                            const InputDecoration(labelText: 'User Name'),
+                        onSaved: (value) {
+                          username = value;
+                        }),
+                  TextFormField(
+                      key: ValueKey('password'),
+                      validator: (value) {
+                        if (value.length < 5) {
+                          return 'Please enter password with atleast 5 characters';
+                        }
+                        return null;
+                      },
+                      decoration: const InputDecoration(labelText: 'password'),
+                      obscureText: true,
+                      onSaved: (value) {
+                        userpassword = value;
+                      }),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  if (widget.loading) CircularProgressIndicator(),
+                  if (!widget.loading)
+                    ElevatedButton(
+                        onPressed: () {
+                          _trySubmit();
+                        },
+                        child: _isLogin
+                            ? const Text('Login')
+                            : const Text('Signup')),
+                  if (!widget.loading)
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _isLogin = !_isLogin;
+                        });
+                      },
+                      child: _isLogin
+                          ? const Text('Create account')
+                          : const Text('I already have a acccount'),
+                    )
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
