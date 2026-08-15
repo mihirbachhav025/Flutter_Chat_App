@@ -1,0 +1,24 @@
+# Chat App
+
+A Flutter-based real-time chat application built with Firebase. The application provides user authentication, profile image support, and a Firestore-backed chat interface.
+
+## Features
+
+* User registration and login with Firebase Authentication
+* Profile image selection during registration
+* Firebase-backed user profiles
+* Real-time chat messages using Cloud Firestore
+* Message bubbles with sender information
+* Authentication state handling
+* Splash/loading screen
+* Responsive chat interface
+* Application settings and user preferences
+
+## Technology Stack
+
+* **Flutter** — Cross-platform application framework
+* **Dart** — Application programming language
+* **Firebase Authentication** — User registration and authentication
+* **Cloud Firestore** — Real-time chat and user data
+* **Firebase Storage** — Profile image storage
+* **Firebase Cloud Messaging** — Notification support
