@@ -40,4 +40,68 @@ class _ChatScreenState extends State<ChatScreen> {
           DropdownButton(
             underline: Container(),
             icon: const Icon(Icons.more_vert),
-            items: 
+            items:
+            items: [
+              DropdownMenuItem(
+                child: SizedBox(
+                  child: Row(
+                    children: <Widget>[
+                      Icon(
+                        Icons.exit_to_app,
+                        color: Colors.pink,
+                      ),
+                      Text('Logout'),
+                      SizedBox(
+                        height: 8,
+                        width: 8,
+                      ),
+                    ],
+                  ),
+                ),
+                value: 'logout',
+              ),
+            ],
+            onChanged: (itemIdentifier) {
+              if (itemIdentifier == 'logout') {
+                FirebaseAuth.instance.signOut();
+              }
+            },
+          ),
+        ],
+      ),
+      // body: StreamBuilder(
+      //   stream: Firestore.instance
+      //       .collection('chat/6rGnzKCWeeUZjaJ1z1eY/messages')
+      //       .snapshots(),
+      //   builder: (context, streamSnapShot) {
+      //     if (streamSnapShot.connectionState == ConnectionState.waiting) {
+      //       return const Center(child: CircularProgressIndicator.adaptive());
+      //     }
+      //     final documents = streamSnapShot.data.documents;
+
+      //     return ListView.builder(
+      //         itemCount: documents.length,
+      //         itemBuilder: (context, index) {
+      //           return Container(
+      //             padding: const EdgeInsets.all(8),
+      //             child: Text(documents[index]['text']),
+      //           );
+      //         });
+      //   },
+      // ),
+      body: Container(
+        child: Column(
+          children: <Widget>[Expanded(child: Messages()), NewMessage()],
+        ),
+      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {
+      //     Firestore.instance
+      //         .collection('chats/6rGnzKCWeeUZjaJ1z1eY/messages')
+      //         .add({'text': ' was added by clickong buttons'});
+      //   },
+      //   child: const Icon(Icons.add),
+      // ),
+    );
+  }
+}
