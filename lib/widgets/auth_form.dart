@@ -34,3 +34,38 @@ class _AuthFormState extends State<AuthForm> {
           _isLogin, _userImageFile, context);
     }
   }
+
+  void _pickedImage(File image) {
+    _userImageFile = image;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Card(
+        margin: const EdgeInsets.all(20),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (!_isLogin) USerImagePicker(_pickedImage),
+                  TextFormField(
+                    key: ValueKey('userEmail'),
+                    validator: (value) {
+                      if (value.isEmpty || !value.contains('@')) {
+                        return 'please enter a valid email adresss';
+                      }
+                      return null;
+                    },
+                    keyboardType: TextInputType.emailAddress,
+                    textCapitalization: TextCapitalization.none,
+                    decoration:
+                        const InputDecoration(labelText: 'Email Address'),
+                    onSaved: (value) {
+                      useremail = value;
+                    },
+                  ),
