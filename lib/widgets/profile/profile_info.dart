@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+
+class ProfileInfo extends StatelessWidget {
+  const ProfileInfo({
+    Key key,
+    this.username,
+    this.email,
+  }) : super(key: key);
+
+  final String username;
+  final String email;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Profile',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text('Username: ${username ?? 'Not available'}'),
+            const SizedBox(height: 6),
+            Text('Email: ${email ?? 'Not available'}'),
+          ],
+        ),
+      ),
+    );
+  }
+}
