@@ -26,6 +26,13 @@ class ProfileInfo extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+            const SizedBox(height: 6),
+            const Text(
+              'Your account information',
+              style: TextStyle(
+                fontSize: 14,
+              ),
+            ),
             const SizedBox(height: 20),
             Text('Username: ${username ?? 'Not available'}'),
             const SizedBox(height: 6),
