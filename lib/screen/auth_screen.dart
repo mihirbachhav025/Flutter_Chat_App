@@ -14,6 +14,21 @@ class AuthScreen extends StatefulWidget {
 class _AuthScreenState extends State<AuthScreen> {
   final _auth = FirebaseAuth.instance;
   var _isLoading = false;
+
+  Widget _buildAuthTitle() {
+    return const Padding(
+      padding: EdgeInsets.only(bottom: 12),
+      child: Text(
+        'Welcome to Crow Chat',
+        style: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
   Future<void> _submitAuthForm(
     String email,
     String password,
@@ -39,14 +54,17 @@ class _AuthScreenState extends State<AuthScreen> {
             .child(authResult.user.uid + '.jpg');
         await ref
             .putFile(imageFile)
-            .onComplete; //can also add storage metadata with second parameter
+            .onComplete;
         final imageurl = await ref.getDownloadURL();
 
         await Firestore.instance
             .collection('users')
             .document(authResult.user.uid)
-            .setData(
-                {'username': username, 'email': email, 'image_url': imageurl});
+            .setData({
+          'username': username,
+          'email': email,
+          'image_url': imageurl
+        });
       }
     } on PlatformException catch (error) {
       var message = 'An error occured ,Please check your credentials';
@@ -70,7 +88,13 @@ class _AuthScreenState extends State<AuthScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
-      body: AuthForm(_submitAuthForm, _isLoading),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildAuthTitle(),
+          AuthForm(_submitAuthForm, _isLoading),
+        ],
+      ),
     );
   }
 }
