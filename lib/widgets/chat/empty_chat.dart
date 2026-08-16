@@ -1,27 +1,30 @@
 import 'package:flutter/material.dart';
 
 class EmptyChat extends StatelessWidget {
-  const EmptyChat({super.key});
+  const EmptyChat({
+    Key key,
+    this.message = 'Start the conversation by sending a message.',
+  }) : super(key: key);
+
+  final String message;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.chat_bubble_outline,
             size: 64,
           ),
-          SizedBox(height: 12),
-          Text(
+          const SizedBox(height: 12),
+          const Text(
             'No messages yet',
             style: TextStyle(fontSize: 18),
           ),
-          SizedBox(height: 4),
-          Text(
-            'Start the conversation by sending a message.',
-          ),
+          const SizedBox(height: 4),
+          Text(message),
         ],
       ),
     );
