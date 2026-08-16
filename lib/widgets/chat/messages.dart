@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../chat/message_bubble.dart';
+import './empty_chat.dart';
 
 class Messages extends StatelessWidget {
   @override
@@ -15,31 +16,39 @@ class Messages extends StatelessWidget {
           );
         }
         return StreamBuilder(
-            stream: Firestore.instance
-                .collection('chat')
-                .orderBy(
-                  'createdAt',
-                  descending: true,
-                )
-                .snapshots(),
-            builder: (ctx, chatSnapshot) {
-              if (chatSnapshot.connectionState == ConnectionState.waiting) {
-                return Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
-              final chatDocs = chatSnapshot.data.documents;
-              return ListView.builder(
-                reverse: true,
-                itemCount: chatDocs.length,
-                itemBuilder: (ctx, index) => MessageBubble(
-                    chatDocs[index]['userImage'],
-                    chatDocs[index]['text'],
-                    chatDocs[index]['userId'] == futureSnapshot.data.uid,
-                    ValueKey(chatDocs[index].documentID),
-                    chatDocs[index]['username']),
+          stream: Firestore.instance
+              .collection('chat')
+              .orderBy(
+                'createdAt',
+                descending: true,
+              )
+              .snapshots(),
+          builder: (ctx, chatSnapshot) {
+            if (chatSnapshot.connectionState == ConnectionState.waiting) {
+              return Center(
+                child: CircularProgressIndicator(),
               );
-            });
+            }
+
+            final chatDocs = chatSnapshot.data.documents;
+
+            if (chatDocs.isEmpty) {
+              return EmptyChat();
+            }
+
+            return ListView.builder(
+              reverse: true,
+              itemCount: chatDocs.length,
+              itemBuilder: (ctx, index) => MessageBubble(
+                chatDocs[index]['userImage'],
+                chatDocs[index]['text'],
+                chatDocs[index]['userId'] == futureSnapshot.data.uid,
+                ValueKey(chatDocs[index].documentID),
+                chatDocs[index]['username'],
+              ),
+            );
+          },
+        );
       },
     );
   }
