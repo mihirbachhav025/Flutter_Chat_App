@@ -15,6 +15,7 @@ class AuthForm extends StatefulWidget {
 class _AuthFormState extends State<AuthForm> {
   final _formKey = GlobalKey<FormState>();
   var _isLogin = true;
+  var _obscurePassword = true;
   String username = '';
   String useremail = '';
   String userpassword = '';
@@ -91,8 +92,21 @@ class _AuthFormState extends State<AuthForm> {
                         }
                         return null;
                       },
-                      decoration: const InputDecoration(labelText: 'password'),
-                      obscureText: true,
+                      obscureText: _obscurePassword,
+                      decoration: InputDecoration(
+                        labelText: 'password',
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _obscurePassword = !_obscurePassword;
+                            });
+                          },
+                        ),
+                      ),
+                      obscureText: _obscurePassword,
                       onSaved: (value) {
                         userpassword = value;
                       }),
