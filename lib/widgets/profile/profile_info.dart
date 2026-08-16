@@ -20,13 +20,20 @@ class ProfileInfo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Profile',
+              'My Profile',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
+            const Text(
+              'Your account information',
+              style: TextStyle(
+                fontSize: 14,
+              ),
+            ),
+            const SizedBox(height: 16),
             Text('Username: ${username ?? 'Not available'}'),
             const SizedBox(height: 6),
             Text('Email: ${email ?? 'Not available'}'),
