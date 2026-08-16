@@ -12,7 +12,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dashboard'),
+        title: const Text('Chat App Dashboard'),
                 actions: [
             IconButton(
               icon: const Icon(Icons.notifications_none),
