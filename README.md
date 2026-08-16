@@ -64,3 +64,9 @@ lib/
         ├── message_bubble.dart
         ├── messages.dart
         └── new_message.dart
+
+## Development Workflow
+
+The project follows a simple Git-based development workflow. Application changes are developed in focused branches and merged into `main` after the feature is complete.
+
+Related functionality is grouped into screens and reusable widgets under the `lib` directory. Changes should be kept focused so that individual commits describe a specific piece of work.
