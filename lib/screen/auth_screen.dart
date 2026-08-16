@@ -80,7 +80,10 @@ class _AuthScreenState extends State<AuthScreen> {
         _isLoading = false;
       });
     } catch (error) {
-      print(error);
+        print(error);
+        setState(() {
+        _isLoading = false;
+      });
     }
   }
 
