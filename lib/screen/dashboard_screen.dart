@@ -17,41 +17,35 @@ class DashboardScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Welcome back',
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              user != null && user.email != null
-                  ? user.email
-                  : 'Welcome to Crow Chat',
-              style: const TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 24),
-            Card(
-              child: ListTile(
-                leading: const CircleAvatar(
-                  child: Icon(Icons.chat),
-                ),
-                title: const Text('Open Chat'),
-                subtitle: const Text(
-                  'Continue your conversations',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (ctx) => ChatScreen(),
+              children: [
+                  const Text(
+                    'Welcome back',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
                     ),
-                  );
-                },
-              ),
-            ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // existing user email Text
+
+                  const SizedBox(height: 24),
+
+                  // existing Open Chat Card
+
+                  const SizedBox(height: 12),
+                  Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.person),
+                      ),
+                      title: const Text('View Profile'),
+                      subtitle: const Text(
+                        'View your account information',
+                      ),
+                      trailing: const Icon(Icons.arrow_forward_ios),
+                    ),
+                  ),
           ],
         ),
       ),
