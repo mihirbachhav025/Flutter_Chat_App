@@ -70,3 +70,11 @@ lib/
 The project follows a simple Git-based development workflow. Application changes are developed in focused branches and merged into `main` after the feature is complete.
 
 Related functionality is grouped into screens and reusable widgets under the `lib` directory. Changes should be kept focused so that individual commits describe a specific piece of work.
+
+## Application Configuration
+
+The application uses Firebase services for authentication, user information, and chat data.
+
+Firebase-related configuration is kept separate from the application UI code. Platform-specific Firebase configuration should be supplied when the application is prepared for execution.
+
+The chat functionality relies on authenticated users and Firestore data.
