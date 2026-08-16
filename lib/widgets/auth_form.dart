@@ -56,7 +56,7 @@ class _AuthFormState extends State<AuthForm> {
                   TextFormField(
                     key: ValueKey('userEmail'),
                     validator: (value) {
-                      if (value.isEmpty || !value.contains('@')) {
+                      if (value == null || value.isEmpty || !value.contains('@')) {
                         return 'please enter a valid email adresss';
                       }
                       return null;
@@ -86,7 +86,7 @@ class _AuthFormState extends State<AuthForm> {
                   TextFormField(
                       key: ValueKey('password'),
                       validator: (value) {
-                        if (value.length < 5) {
+                        if (value == null || value.length < 6) {
                           return 'Please enter password with atleast 5 characters';
                         }
                         return null;
