@@ -1,44 +1,55 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 class USerImagePicker extends StatefulWidget {
-  final Function(File pickedImage) imagePickFn;
-  USerImagePicker(this.imagePickFn);
+  const USerImagePicker(this.imagePickFn, {Key key}) : super(key: key);
+
+  final void Function(File pickedImage) imagePickFn;
+
   @override
   _USerImagePickerState createState() => _USerImagePickerState();
 }
 
 class _USerImagePickerState extends State<USerImagePicker> {
   File _pickedImage;
-  void _pickImage() async {
-    final pickedImageFile = await ImagePicker.pickImage(
+
+  Future<void> _pickImage() async {
+    final pickedImage = await ImagePicker.pickImage(
       source: ImageSource.camera,
       imageQuality: 50,
       maxWidth: 150,
     );
+
+    if (pickedImage == null) {
+      return;
+    }
+
     setState(() {
-      _pickedImage = pickedImageFile;
-      widget.imagePickFn(_pickedImage);
+      _pickedImage = pickedImage;
     });
+
+    widget.imagePickFn(pickedImage);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: Column(
-      children: <Widget>[
+    return Column(
+      children: [
         CircleAvatar(
+          radius: 40,
           backgroundImage:
               _pickedImage != null ? FileImage(_pickedImage) : null,
-          radius: 40,
-          backgroundColor: Colors.grey,
+          child: _pickedImage == null
+              ? const Icon(Icons.person, size: 40)
+              : null,
         ),
-        TextButton.icon(
-            onPressed: _pickImage,
-            icon: const Icon(Icons.photo_camera),
-            label: const Text('Enter Profile Image')),
+        TextButton(
+          onPressed: _pickImage,
+          child: const Text('Add profile picture'),
+        ),
       ],
-    ));
+    );
   }
 }
