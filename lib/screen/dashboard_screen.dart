@@ -14,6 +14,16 @@ class DashboardScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Dashboard'),
                 actions: [
+            IconButton(
+              icon: const Icon(Icons.notifications_none),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('No new notifications'),
+                  ),
+                );
+              },
+          ),        
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
