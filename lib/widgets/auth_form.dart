@@ -1,4 +1,4 @@
-import '../widgets/user_picker_image.dart';
+import './profile/user_picker_image.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
 
